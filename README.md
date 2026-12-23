@@ -39,8 +39,15 @@ Needs Node.js 20+ and MongoDB (local or Atlas).
     cd client && npm install   # second terminal
     npm run dev                # open http://localhost:5173
 
-If port 5000 is already in use, start the API with `PORT=5001 npm run dev` and
-the client with `API_URL=http://localhost:5001 npm run dev`.
+The production frontend is configured to use the deployed API at
+`https://jobportal-backend-mrx6.onrender.com`. The API base URL is read from
+`VITE_API_URL` at build time; `.env.production` sets the default for production
+builds. To point a deployed frontend at another API, set `VITE_API_URL` in the
+frontend host's build environment.
+
+For local development, the client uses Vite's `/api` proxy to reach
+`http://localhost:5000`. If the local API uses another port, start the client
+with `API_URL=http://localhost:5001 npm run dev`.
 
 Resumes must be PDFs no larger than 5 MB. They are stored privately in
 `server/uploads/resumes` and removed when their job is deleted.
@@ -60,10 +67,10 @@ Resumes must be PDFs no larger than 5 MB. They are stored privately in
 No pagination, job editing, password reset, rate limiting or automated tests. The token is kept in localStorage. The employer dashboard loads all jobs and filters them in the browser.
 
 ## Screenshots
-_Add: job list, employer dashboard, seeker applications._
+
 
 ## AI development experience (Code0)
-_Fill in with your real sessions (3 to 5)._
+
 
 | Task | What I asked Code0 | How it helped | What I verified | Outcome |
 |---|---|---|---|---|

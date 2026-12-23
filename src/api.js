@@ -1,7 +1,9 @@
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+
 export async function api(path, { method = 'GET', body } = {}) {
   const token = JSON.parse(localStorage.getItem('session'))?.token;
   const isFormData = body instanceof FormData;
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE_URL}/api${path}`, {
     method,
     headers: { ...(!isFormData && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
     body: body && (isFormData ? body : JSON.stringify(body)),
@@ -17,7 +19,7 @@ export async function api(path, { method = 'GET', body } = {}) {
 
 async function fetchFile(path) {
   const token = JSON.parse(localStorage.getItem('session'))?.token;
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE_URL}/api${path}`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   if (res.status === 401 && token) {
